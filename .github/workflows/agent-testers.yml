@@ -10,7 +10,7 @@ on:
     inputs:
       android_personas:
         description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android)
-        default: "noura,khalid,sara,omar,huda"
+        default: "noura,khalid,sara,omar,faisal,huda"
       ios_personas:
         description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS)
         default: "none"
@@ -52,8 +52,8 @@ on:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
       brief:
-        description: Agent brief file
-        default: briefs/p2p-staging.md
+        description: "Agent brief file (briefs/verify.md runs the Android testers one after another, in list order)"
+        default: briefs/verify.md
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
@@ -250,7 +250,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10   # model usage: see "Costs and limits" in the README
+      max-parallel: ${{ inputs.brief == 'briefs/verify.md' && 1 || 10 }}   # verify: one persona after another, each continues the previous one's work
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.android) }}
     steps:
