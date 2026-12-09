@@ -14,8 +14,9 @@ match PO + receipt + invoice, discrepancies, payment).
 Your persona has a `role`: you only use the account of that role.
 
 ## THIS IS THE PRODUCTION SYSTEM: safety rules (they come before everything else)
-- Sign in ONLY with the account for your role from `briefs/accounts.md`. Never
-  try other passwords, never use "forgot password", never change the password
+- Sign in with the demo account switcher on the login screen (بيئة التطوير):
+  tap the account whose role matches your persona's `role`. Do not type an
+  e-mail or password, never use "forgot password", never change the password
   or any profile or security setting.
 - Never open, edit, approve, reject, receive, invoice or pay a record you did
   not create in this session, unless its title starts with `AGENT-TEST`.
@@ -45,12 +46,11 @@ Your persona has a `role`: you only use the account of that role.
   safety rules above.
 - Budget: about 40 actions, then write the report. Stop earlier only if the app crashes
   twice, or after 4 different attempts on the same blocked step.
-- Write everything under `results/<persona>/`. Nothing else. Never copy the password
-  into the report.
+- Write everything under `results/<persona>/`. Nothing else.
 
 ## What to check
-1. Sign-in screen: Arabic labels, error message on a deliberately wrong e-mail format
-   (not a wrong password), keyboard covering fields.
+1. Sign-in screen: Arabic labels, the demo account list (is each role clear?), then sign in
+   as your role.
 2. Your persona's `goal` (personas.json), end to end within the safety rules.
 3. Right to left: text alignment, back arrows and chevrons pointing the right way, numbers
    and dates (Arabic or Latin digits used consistently), SAR amounts formatted correctly,

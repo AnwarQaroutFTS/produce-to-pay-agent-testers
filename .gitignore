@@ -9,5 +9,3 @@ demo-app/.expo/
 .DS_Store
 __pycache__/
 
-# Test accounts written on the runner from the TEST_ACCOUNTS secret
-briefs/accounts.md

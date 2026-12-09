@@ -9,7 +9,7 @@ Defaults in `.github/workflows/agent-testers.yml`:
 - Android personas: `noura` (requester), `khalid` (approver), `sara` (procurement),
   `omar` (vendor), `huda` (finance). `faisal` (requester, tablet) is extra. iOS: none.
 - Brief: `briefs/p2p.md` (Arabic RTL checks, production safety rules)
-- Backend: the production API baked into the app (no `EXPO_PUBLIC_API_URL` override)
+- Backend: the API baked into the app; agents sign in with its demo account switcher
 
 ## One-time setup (in your own terminal)
 
@@ -20,20 +20,11 @@ gh repo create produce-to-pay-agent-testers --public --source . --push
 ./setup.sh      # results key pair, ARTIFACT_PASSPHRASE, Claude token or API key
 ```
 
-Then two more secrets:
+Then one more secret:
 
 1. `SOURCE_REPO_TOKEN`: a fine-grained token with **read-only Contents** on
    `FoothillSolutions/procure-to-pay` only (the org may have to approve it).
    `gh secret set SOURCE_REPO_TOKEN`
-2. `TEST_ACCOUNTS`: one line per role, dedicated test accounts only:
-   ```
-   requester: test-requester@company.sa / password
-   approver: test-approver@company.sa / password
-   procurement: test-procurement@company.sa / password
-   vendor: test-vendor@company.sa / password
-   finance: test-finance@company.sa / password
-   ```
-   `gh secret set TEST_ACCOUNTS < accounts.txt` (then delete accounts.txt)
 
 ## Run
 

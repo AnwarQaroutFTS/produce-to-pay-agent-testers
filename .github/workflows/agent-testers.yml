@@ -323,14 +323,6 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
-      # Test accounts for the production app: one line per role, from the TEST_ACCOUNTS secret.
-      # Written only on the runner (never committed), read by the agent, deleted right after.
-      - name: Test accounts (TEST_ACCOUNTS secret)
-        env: { TEST_ACCOUNTS: "${{ secrets.TEST_ACCOUNTS }}" }
-        run: |
-          [ -n "$TEST_ACCOUNTS" ] || { echo "::error::Set the TEST_ACCOUNTS secret (see SETUP-P2P.md)"; exit 1; }
-          { echo "# Test accounts (one per role: role, e-mail, password). Use only your role's line."; echo; printf '%s\n' "$TEST_ACCOUNTS"; } > briefs/accounts.md
-
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -371,10 +363,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -dns-server 127.0.0.1
           script: bash scripts/android/run_agent.sh
-
-      - name: Remove test accounts
-        if: always()
-        run: rm -f briefs/accounts.md
 
       # Counts, durations, hashes and step ids only: no text of the app, no typed text
       - name: Replays, public (replay_traces)
