@@ -32,7 +32,7 @@ on:
       android_build:
         description: "Custom Android build command or prebuilt download (optional, then set apk_path)"
         # procure-to-pay is a pnpm monorepo: install from the root, then prebuild and build the Expo app
-        default: "cd ../.. && npm install -g pnpm@10 && pnpm install --frozen-lockfile && cd apps/mobile && CI=1 npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache"
+        default: "cd ../.. && npm install -g pnpm@10 && pnpm install --frozen-lockfile && cd apps/mobile && export EXPO_PUBLIC_API_URL=https://procure-to-pay-api-staging.faisal-b34.workers.dev && CI=1 npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache"
       apk_path:
         description: Path of the .apk produced by android_build
         default: android/app/build/outputs/apk/release/app-release.apk
@@ -53,7 +53,7 @@ on:
         default: ""
       brief:
         description: Agent brief file
-        default: briefs/p2p.md
+        default: briefs/p2p-staging.md
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
@@ -323,6 +323,13 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
+      # Staging test accounts, one line per role, from the TEST_ACCOUNTS secret.
+      # Written only on the runner (never committed), read by the agent, deleted right after.
+      - name: Test accounts (TEST_ACCOUNTS secret)
+        env: { TEST_ACCOUNTS: "${{ secrets.TEST_ACCOUNTS }}" }
+        run: |
+          { echo "# Staging test accounts (role: e-mail / password). Use only your role's line."; echo; printf '%s\n' "$TEST_ACCOUNTS"; } > briefs/accounts.md
+
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -363,6 +370,10 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -dns-server 127.0.0.1
           script: bash scripts/android/run_agent.sh
+
+      - name: Remove test accounts
+        if: always()
+        run: rm -f briefs/accounts.md
 
       # Counts, durations, hashes and step ids only: no text of the app, no typed text
       - name: Replays, public (replay_traces)

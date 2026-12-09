@@ -425,7 +425,7 @@
     "platform": "android",
     "role": "requester",
     "profile": "موظفة في قسم التشغيل، 34. Department employee who raises purchase requests now and then, reads Arabic only, not technical.",
-    "goal": "Log in as the requester, create a new purchase request with two items, submit it, then find it again in the requests list and follow its status.",
+    "goal": "Log in as the requester, create two purchase requests with two items each, submit them, follow their status, and confirm goods receipt (سند الاستلام) for any delivered order waiting for her.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
@@ -444,7 +444,7 @@
     "platform": "android",
     "role": "approver",
     "profile": "مدير إدارة، 52. Department manager, approves requests between meetings on a small phone with large text, impatient.",
-    "goal": "Log in as the approver, open the pending requests, read one fully, and send one back for changes with a comment (do not approve anything real).",
+    "goal": "Log in as the approver, approve one pending request, return another for changes with a comment, and reject one, checking that each moves to the right next step.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
@@ -463,7 +463,7 @@
     "platform": "android",
     "role": "procurement",
     "profile": "أخصائية مشتريات، 29. Procurement specialist, power user, dark mode, moves fast through lists.",
-    "goal": "Log in as procurement, find a request assigned to procurement, add quotations and check how the purchase-order screen behaves, stopping before issuing anything on a real request.",
+    "goal": "Log in as procurement, take an approved request, add at least two quotations, pick a winner and issue the purchase order to a supplier.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
@@ -482,7 +482,7 @@
     "platform": "android",
     "role": "vendor",
     "profile": "مندوب مورّد، 41. Vendor sales rep on a cheap phone with a flaky connection, uploads documents from the field.",
-    "goal": "Log in as the vendor, find the purchase orders assigned to him, open one and check the delivery and invoice screens, including what happens when the network drops.",
+    "goal": "Log in as the supplier, accept a purchase order assigned to him, record delivery and send the invoice, including what happens when the network drops.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
@@ -502,7 +502,7 @@
     "platform": "android",
     "role": "finance",
     "profile": "محاسبة في المالية، 58. Senior accountant, low vision, uses the largest font size, checks every number.",
-    "goal": "Log in as finance, open the three-way match screen for a purchase order and check that every amount and label is readable at 200% text. Never record a payment.",
+    "goal": "Log in as finance, open the three-way match for a purchase order, check every amount at 200% text, handle a discrepancy if there is one, and record the payment to close the order.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
@@ -522,7 +522,7 @@
     "platform": "android",
     "role": "requester",
     "profile": "مشرف موقع، 45. Site supervisor using the company tablet, reads Arabic.",
-    "goal": "Log in as the requester and do the whole request flow on the tablet, judging whether the layout uses the big screen and stays right to left.",
+    "goal": "Log in as the requester on the tablet, create a request and confirm a goods receipt, judging whether the layout uses the big screen and stays right to left.",
     "locale": "ar-SA",
     "geo": [
       24.7136,
